@@ -1,0 +1,29 @@
+body.addEventListener(`click`, function (click) {
+    const button = click.target.closest("button");
+
+    if (button) {
+        setup(button);
+    }
+});
+
+function setup(button) {
+    switch (button.id) {
+        case "realizarEntrega": buttonsRealizarEntregaPage();
+            break;
+        case "solicitarServico": solicitarServicoPage();
+            break;
+        case "enviarPacote": enviarPacote();
+            break;
+        case "selecionarServicoButton": buttonsSelecionarServicoPage();
+            break;
+        case "trabalheConosco": allButtonsToContact();
+            break;
+        case "rastrearPedido": rastrearPedido();
+            break;
+        default:
+            if (button.classList.contains('selecionarPacoteBtn')) {
+                selecionarPacote(button.dataset.pacoteId);
+            }
+            return;
+    };
+}
